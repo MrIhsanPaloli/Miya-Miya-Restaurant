@@ -369,34 +369,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (isNameValid && isPhoneValid && isGuestsValid && isDateValid && isTimeValid) {
-      // Build details summary
-      document.getElementById('summary-name').innerText = nameInput.value.trim();
-      
-      // Format Date: YYYY-MM-DD to DD/MM/YYYY
-      const dateParts = dateInput.value.split('-');
-      document.getElementById('summary-date').innerText = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
-      
-      // Format Time: HH:MM to 12-hour AM/PM
-      let [hours, minutes] = timeInput.value.split(':');
-      hours = parseInt(hours);
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      hours = hours % 12 || 12; // convert 0 to 12
-      document.getElementById('summary-time').innerText = `${hours}:${minutes} ${ampm}`;
-      
-      // Select text label for guests
-      const guestsLabel = guestsInput.options[guestsInput.selectedIndex].text;
-      document.getElementById('summary-guests').innerText = guestsLabel;
-      
-      document.getElementById('summary-phone').innerText = `+91 ${phoneInput.value.trim()}`;
 
-      // Open Success Modal
-      successModal.classList.add('active');
-      document.body.style.overflow = 'hidden';
+        const customerName = nameInput.value.trim();
+        const customerPhone = phoneInput.value.trim();
+        const customerGuests = guestsInput.options[guestsInput.selectedIndex].text;
+        const customerDate = dateInput.value;
+        const customerTime = timeInput.value;
 
-      // Reset form fields
-      bookingForm.reset();
-      document.querySelectorAll('.form-group').forEach(group => group.classList.remove('invalid'));
-    }
+        const message =
+      `🍽️ NEW TABLE RESERVATION
+
+      👤 Name: ${customerName}
+      📞 Phone: ${customerPhone}
+      👥 Guests: ${customerGuests}
+      📅 Date: ${customerDate}
+      ⏰ Time: ${customerTime}`;
+
+        // Restaurant WhatsApp Number
+        const whatsappNumber = "917592051010";
+
+        window.open(
+          `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+          "_blank"
+        );
+
+        // Success Modal
+        document.getElementById('summary-name').innerText = customerName;
+        document.getElementById('summary-date').innerText = customerDate;
+        document.getElementById('summary-time').innerText = customerTime;
+        document.getElementById('summary-guests').innerText = customerGuests;
+        document.getElementById('summary-phone').innerText = `+91 ${customerPhone}`;
+
+        successModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        bookingForm.reset();
+        document.querySelectorAll('.form-group')
+          .forEach(group => group.classList.remove('invalid'));
+      }
   });
 
   closeSuccessBtn.addEventListener('click', () => {
